@@ -1,0 +1,87 @@
+1. What is the difference between creating an agent project and deploying an agent?
+Project creation = Development. Deployment = Making the agent available for use.
+Creating an agent project	Deploying an agent
+Establishes the development workspace	Makes the agent available in the target runtime or user experience
+Defines purpose and behavior	Publishes the validated configuration
+Configures instructions and capabilities	Makes the agent accessible to authorized users
+Adds tools and context	Ensures required connections and runtime configurations are in place
+Enables development and testing	Enables controlled usage in the target environment
+
+2. Why should business requirements and guardrails be defined before adding tools?
+Because tools define what an agent can do, and we should establish what it is supposed to do and what it must never do before granting capabilities.
+Correct design sequence
+1. Identify the business problem.
+2. Define business requirements and expected outcomes.
+3. Define agent responsibilities and boundaries.
+4. Establish security and governance guardrails.
+5. Identify the required tools.
+6. Design tool access and authorization.
+7. Test the agent.
+
+Architect perspective: Tools should be designed based on business need and least privilege, not based on what capabilities happen to be available.
+
+3. Why is read-only access not adequately enforced by the agent prompt alone?
+Because an AI prompt is a behavioral instruction, not a security enforcement mechanism.
+
+An agent might be instructed:
+"Do not modify SAP data."
+
+But that instruction alone doesn't technically prevent it from calling a write-enabled API if such a tool is exposed and its authorization permits the operation.
+Layer	Security control
+Agent instruction	Tells the agent not to perform write actions
+Tool design	Exposes only required read operations
+API / backend authorization	Restricts what the authenticated user or technical identity can execute
+Identity & access management	Controls authentication, role assignment and access
+Audit logging	Tracks access and actions
+Governance	Reviews access, risk, usage and changes
+
+4. What are the three business data capabilities needed for the Inventory Risk Advisor?
+We need three distinct business data retrieval capabilities.
+
+1. Inventory availability
+
+Retrieves material stock at a particular plant or storage location.
+
+Example tool: get_stock(material, plant)
+
+2. Demand information
+
+Retrieves expected demand, planned requirements or forecast consumption.
+
+Example tool: get_demand(material, plant)
+
+3. Supplier lead-time information
+
+Retrieves replenishment lead time from the relevant source of supply.
+
+Example tool: get_supplier_lead_time(material, plant)
+
+These capabilities can be exposed through approved APIs, services or other supported tool integrations.
+
+The agent can use these inputs to assess shortage risk.
+
+5. What would you need before declaring this project production-ready?
+I would require a formal readiness assessment covering the following areas.
+Area	Production requirement
+Business validation	Confirmed business use case, KPIs, expected outcomes and business owner
+Agent quality	Validated instructions, behavior, response quality and failure handling
+Integration	Approved, stable APIs and tool integrations
+Security	Identity, authorization, least privilege, data protection and threat assessment
+Testing	Functional, negative, boundary, security and regression tests
+Governance	AI risk assessment, approvals, policies and compliance
+Monitoring	Logging, observability, error tracking, usage and quality monitoring
+Operations	Support ownership, incident handling, recovery and escalation
+Lifecycle	Versioning, change management, rollback and maintenance
+User adoption	Authorized user access, communication and training
+
+I approach enterprise agent development in a structured manner.
+
+First, I distinguish project creation from deployment. Project creation establishes the agent's design and development foundation, whereas deployment makes a validated agent available in the target runtime to authorized users.
+
+Before adding tools, I define the business requirements, the expected outcome and the agent's boundaries. This ensures that the tools we expose are aligned with the business objective and the principle of least privilege.
+
+I don't rely solely on prompts for security. Agent instructions are behavioral controls, while actual permissions must be enforced through tool design, APIs, identity management and backend authorization.
+
+For the Inventory Risk Advisor, I would require three core data capabilities: inventory availability, demand information and supplier lead-time retrieval. The agent would orchestrate these inputs to identify potential shortages and provide explainable recommendations without modifying business records.
+
+Finally, before production, I would validate business outcomes, integration reliability, security, testing, AI governance, monitoring, operational support and lifecycle management. Production deployment would require the appropriate stakeholder approvals.
