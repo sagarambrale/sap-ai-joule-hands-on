@@ -1,0 +1,21 @@
+{
+    "source": "SAP S/4HANA",
+    "target": "External procurement platform",
+    "trigger": "Purchase order is approved in SAP S/4HANA",
+    "volume": "around 10,000 purchase orders per day",
+    "latency": "within 2 minutes of approval",
+    "security": "Integration must be secure and only authorized systems should exchange data (specific protocols not specified)",
+    "operations": "Alerting to support team on integration failure, retry mechanism for failed messages, and integration monitoring capability",
+    "missing_fields": [
+        "Specific security and authentication protocols (e.g., OAuth, mTLS)",
+        "Target API interface specifications and data format (e.g., REST/JSON, SOAP/XML)",
+        "Retry configuration details (e.g., retry count, backoff interval)",
+        "Alerting channels and mechanism (e.g., email, SMS, ticketing system)"
+    ],
+    "clarification_questions": [
+        "What authentication and authorization mechanisms should be used (e.g., OAuth 2.0, Mutual TLS)?",
+        "What protocol, interface type, or data format does the external procurement platform support?",
+        "What are the specific retry parameters (e.g., number of retry attempts, interval, dead-letter queue handling)?",
+        "Through which channel or tool should failure alerts be delivered to the support team?"
+    ]
+}

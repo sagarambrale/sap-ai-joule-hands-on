@@ -1,0 +1,23 @@
+We need to integrate SAP S/4HANA with our
+external procurement platform.
+
+Whenever a purchase order is approved in
+SAP S/4HANA, the purchase order details
+must be transferred automatically to the
+procurement platform.
+
+The expected transaction volume is around
+10,000 purchase orders per day.
+
+The procurement platform should receive
+the information within 2 minutes of approval.
+
+The integration must be secure and only
+authorized systems should exchange data.
+
+If an integration failure occurs, the
+support team should receive an alert.
+
+Failed messages should be retried and
+the support team should be able to monitor
+the integration.
