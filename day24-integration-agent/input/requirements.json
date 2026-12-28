@@ -1,0 +1,19 @@
+
+{
+  "integration_name": "S4HANA_to_External_Procurement",
+  "business_scenario": "Purchase Order Integration",
+  "source_system": "SAP S4HANA",
+  "target_system": "External Procurement Platform",
+  "business_event": "Purchase Order Created or Changed",
+  "integration_pattern": "Event Driven",
+  "daily_volume": 10000,
+  "latency_requirement": "Near Real Time",
+  "authentication": "OAuth2",
+  "mapping_required": true,
+  "idempotency_required": true,
+  "retry_required": true,
+  "retry_attempts": 3,
+  "dead_letter_queue": true,
+  "monitoring_required": true,
+  "alerting_required": true
+}
