@@ -1,0 +1,101 @@
+{
+    "metadata": {
+        "integration_name": "S4HANA_to_External_Procurement",
+        "generated_at": "2026-12-28T06:57:06.194075+00:00",
+        "status": "Draft - Architecture Review Required",
+        "deployable": false
+    },
+    "business_context": {
+        "scenario": "Purchase Order Integration",
+        "source": "SAP S4HANA",
+        "target": "External Procurement Platform",
+        "event": "Purchase Order Created or Changed",
+        "pattern": "Event Driven",
+        "daily_volume": 10000,
+        "latency": "Near Real Time"
+    },
+    "integration_flow": [
+        {
+            "step": 1,
+            "name": "Receive Purchase Order Event",
+            "component": "Sender Adapter",
+            "adapter_recommendation": "HTTPS or supported event ingress",
+            "purpose": "Receive PO event from S/4HANA"
+        },
+        {
+            "step": 2,
+            "name": "Authentication",
+            "component": "Security",
+            "purpose": "Validate OAuth2 authentication"
+        },
+        {
+            "step": 3,
+            "name": "Validate Message",
+            "component": "Content Validation",
+            "purpose": "Validate mandatory PO fields and payload structure"
+        },
+        {
+            "step": 4,
+            "name": "Idempotency Check",
+            "component": "Idempotency Service",
+            "purpose": "Check PO business key and event identity before processing"
+        },
+        {
+            "step": 5,
+            "name": "Message Mapping",
+            "component": "Message Mapping",
+            "purpose": "Transform S/4HANA PO structure into target structure"
+        },
+        {
+            "step": 6,
+            "name": "Route and Deliver",
+            "component": "Receiver Adapter",
+            "adapter_recommendation": "HTTPS",
+            "purpose": "Send transformed PO to procurement platform"
+        }
+    ],
+    "routing": {
+        "success_route": "Continue to receiver adapter",
+        "business_exception": "Reject and report invalid message",
+        "technical_exception": "Retry eligible transient failures",
+        "duplicate_route": "Suppress duplicate processing"
+    },
+    "error_handling": {
+        "exception_subprocess": true,
+        "business_errors": [
+            "Missing mandatory PO fields",
+            "Invalid PO data"
+        ],
+        "technical_errors": [
+            "Connection timeout",
+            "HTTP 5xx response",
+            "Temporary network failure"
+        ],
+        "retry": {
+            "enabled": true,
+            "max_attempts": 3,
+            "strategy": "Exponential backoff",
+            "note": "Retry only eligible transient failures"
+        },
+        "dead_letter_queue": true,
+        "alerting": true
+    },
+    "security": {
+        "authentication": "OAuth2",
+        "credential_storage": "Secure credential management",
+        "transport_security": "TLS"
+    },
+    "non_functional_requirements": {
+        "idempotency": true,
+        "monitoring": true,
+        "daily_volume": 10000
+    },
+    "architecture_review": [
+        "Confirm supported S/4HANA event mechanism",
+        "Validate adapter and authentication configuration",
+        "Confirm target API limits and throughput",
+        "Define idempotency key and persistence strategy",
+        "Validate retry, DLQ and replay design",
+        "Define monitoring and alert thresholds"
+    ]
+}

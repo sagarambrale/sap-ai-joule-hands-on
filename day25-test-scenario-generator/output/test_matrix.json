@@ -1,0 +1,81 @@
+{
+    "integration_name": "SAP Procurement Integration",
+    "generated_at": "2026-12-28T09:33:11.691636+00:00",
+    "source_system": "SAP S/4HANA",
+    "target_system": "External Procurement System",
+    "total_test_cases": 9,
+    "test_cases": [
+        {
+            "id": "TC001",
+            "category": "Positive",
+            "scenario": "Valid purchase order",
+            "input": "Valid PO with vendor and item details",
+            "expected": "PO successfully transferred from SAP S/4HANA to External Procurement System",
+            "priority": "High"
+        },
+        {
+            "id": "TC002",
+            "category": "Negative",
+            "scenario": "Missing vendor ID",
+            "input": "PO payload without vendor ID",
+            "expected": "Validation error; request rejected and logged",
+            "priority": "High"
+        },
+        {
+            "id": "TC003",
+            "category": "Negative",
+            "scenario": "Invalid payload format",
+            "input": "Malformed JSON payload",
+            "expected": "Payload rejected; error logged",
+            "priority": "High"
+        },
+        {
+            "id": "TC004",
+            "category": "Volume",
+            "scenario": "High-volume PO processing",
+            "input": "10000 purchase orders",
+            "expected": "All valid POs processed within agreed SLA",
+            "priority": "High"
+        },
+        {
+            "id": "TC005",
+            "category": "Timeout",
+            "scenario": "Target system timeout",
+            "input": "Target system does not respond",
+            "expected": "Timeout detected; controlled error handling initiated",
+            "priority": "High"
+        },
+        {
+            "id": "TC006",
+            "category": "Retry",
+            "scenario": "Transient target failure",
+            "input": "Target returns HTTP 503",
+            "expected": "Configured retry policy executed; alert if exhausted",
+            "priority": "High"
+        },
+        {
+            "id": "TC007",
+            "category": "Duplicate",
+            "scenario": "Duplicate PO request",
+            "input": "Same PO submitted twice with same idempotency key",
+            "expected": "Duplicate detected; no second PO created",
+            "priority": "Critical"
+        },
+        {
+            "id": "TC008",
+            "category": "Security",
+            "scenario": "Invalid OAuth2 token",
+            "input": "Expired or invalid access token",
+            "expected": "Request rejected; unauthorized access logged",
+            "priority": "Critical"
+        },
+        {
+            "id": "TC009",
+            "category": "Recovery",
+            "scenario": "Retry exhaustion and DLQ",
+            "input": "Target remains unavailable after configured retries",
+            "expected": "Message routed to DLQ and operational alert generated",
+            "priority": "High"
+        }
+    ]
+}
