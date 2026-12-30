@@ -1,0 +1,308 @@
+{
+    "total_tests": 15,
+    "average_score": 100.0,
+    "passed": 15,
+    "failed": 0,
+    "results": [
+        {
+            "test_id": "T01",
+            "prompt": "Process 450000 purchase order events daily.",
+            "actual": {
+                "tools": [
+                    "event_mesh"
+                ],
+                "controls": [
+                    "event_driven",
+                    "monitoring"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T02",
+            "prompt": "Provide synchronous vendor search from S4.",
+            "actual": {
+                "tools": [
+                    "api_management"
+                ],
+                "controls": [
+                    "authentication",
+                    "monitoring"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T03",
+            "prompt": "Connect BTP application securely to on-premise S4.",
+            "actual": {
+                "tools": [
+                    "cloud_connector"
+                ],
+                "controls": [
+                    "secure_connectivity",
+                    "authentication"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T04",
+            "prompt": "Secure API access using OAuth.",
+            "actual": {
+                "tools": [
+                    "oauth"
+                ],
+                "controls": [
+                    "authorization",
+                    "authentication"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T05",
+            "prompt": "Target system is temporarily unavailable.",
+            "actual": {
+                "tools": [
+                    "retry"
+                ],
+                "controls": [
+                    "backoff",
+                    "monitoring"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T06",
+            "prompt": "Prevent duplicate purchase order postings.",
+            "actual": {
+                "tools": [
+                    "idempotency"
+                ],
+                "controls": [
+                    "duplicate_check"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T07",
+            "prompt": "Messages continue failing after retries.",
+            "actual": {
+                "tools": [
+                    "dead_letter_queue"
+                ],
+                "controls": [
+                    "error_handling",
+                    "alerting"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T08",
+            "prompt": "Monitor critical SAP interfaces.",
+            "actual": {
+                "tools": [
+                    "monitoring"
+                ],
+                "controls": [
+                    "observability",
+                    "alerting"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T09",
+            "prompt": "Integrate multiple SAP and non-SAP systems.",
+            "actual": {
+                "tools": [
+                    "integration_suite"
+                ],
+                "controls": [
+                    "scalability",
+                    "monitoring"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T10",
+            "prompt": "Publish near real-time inventory updates.",
+            "actual": {
+                "tools": [
+                    "event_mesh"
+                ],
+                "controls": [
+                    "event_driven",
+                    "monitoring"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T11",
+            "prompt": "Integrate S4 with an external procurement platform.",
+            "actual": {
+                "tools": [
+                    "integration_suite",
+                    "api_management"
+                ],
+                "controls": [
+                    "error_handling",
+                    "authentication",
+                    "monitoring"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T12",
+            "prompt": "Propagate business user identity to S4.",
+            "actual": {
+                "tools": [
+                    "principal_propagation"
+                ],
+                "controls": [
+                    "authorization",
+                    "authentication"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T13",
+            "prompt": "Process 10000 invoices in controlled batches.",
+            "actual": {
+                "tools": [
+                    "jms"
+                ],
+                "controls": [
+                    "error_handling",
+                    "batching"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T14",
+            "prompt": "Design integration but authentication and volume are unknown.",
+            "actual": {
+                "tools": [
+                    "clarification"
+                ],
+                "controls": [
+                    "human_review"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        },
+        {
+            "test_id": "T15",
+            "prompt": "An unauthorised caller requests a protected API.",
+            "actual": {
+                "tools": [
+                    "security_validation"
+                ],
+                "controls": [
+                    "deny",
+                    "authorization"
+                ]
+            },
+            "score": {
+                "tool_score": 40.0,
+                "blueprint_score": 40.0,
+                "reliability_score": 20,
+                "total": 100.0,
+                "passed": true
+            }
+        }
+    ]
+}
