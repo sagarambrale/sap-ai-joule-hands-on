@@ -9,6 +9,8 @@ Python executes your code. FastAPI defines your API. Uvicorn serves that API ove
 FastAPI acts as an API interface and a wrapper around your AI agent's functionality.
 FastAPI acts as the communication boundary between your AI application and enterprise systems. FastAPI is a Python framework used to build APIs.
 
+SAP-style API request → FastAPI → Python AI Agent → Agent tools → Structured response
+
 Level 1 – FastAPI validation (Technical validation)
 FastAPI checks whether the incoming request is structurally valid.
 - Request schema validation
